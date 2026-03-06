@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LostAndFound - Mobile Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            padding: 24px 0;
+            min-height: 100vh;
+        }
+
+        /* PHONE FRAME */
+        .phone {
+            width: 375px;
+            height: 812px;
+            background: #f5f5f5;
+            border: 3px solid #999;
+            border-radius: 32px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .phone-notch {
+            width: 150px;
+            height: 28px;
+            background: #999;
+            border-radius: 0 0 16px 16px;
+            margin: 0 auto;
+            flex-shrink: 0;
+        }
+
+        /* TOP BAR */
+        .app-bar {
+            padding: 12px 16px;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .app-bar .title {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #eee;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #888;
+            cursor: pointer;
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 3px;
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        .hamburger div {
+            width: 16px;
+            height: 2px;
+            background: #555;
+        }
+
+        .ham-menu {
+            display: none;
+            background: #fff;
+            border-bottom: 2px solid #ddd;
+            padding: 8px 16px;
+            flex-shrink: 0;
+        }
+
+        .ham-menu.open {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .ham-menu a {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .ham-menu a:active {
+            background: #333;
+            color: #fff;
+        }
+
+        /* SCROLLABLE AREA */
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            height: 56px;
+            flex-shrink: 0;
+            background: #fff;
+            border-top: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .nav-item.active {
+            background: #e8e8e8;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: #ddd;
+            border: 1px solid #bbb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 700;
+            color: #888;
+        }
+
+        .nav-item.active .nav-icon {
+            background: #333;
+            border-color: #333;
+            color: #fff;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #888;
+        }
+
+        .nav-item.active .nav-label {
+            color: #333;
+            font-weight: 700;
+        }
+
+        /* PAGE VISIBILITY */
+        .m-page {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .m-page.active {
+            display: flex;
+        }
+
+        /* COMMON */
+        .m-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 14px;
+            margin: 8px 16px;
+        }
+
+        .m-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid #aaa;
+            background: #eee;
+        }
+
+        .m-badge.dark {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+
+        .m-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .m-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fafafa;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        .m-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fafafa;
+            min-height: 70px;
+            resize: none;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        .m-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fafafa;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        .m-btn {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #333;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #fff;
+            color: #333;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .m-btn.primary {
+            background: #333;
+            color: #fff;
+        }
+
+        .m-btn.sm {
+            padding: 6px 12px;
+            font-size: 12px;
+            width: auto;
+        }
+
+        .m-section {
+            font-size: 15px;
+            font-weight: 700;
+            padding: 12px 16px 6px;
+        }
+
+        .m-flat {
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 12px 16px;
+        }
+
+        .m-placeholder {
+            background: #e5e5e5;
+            border: 2px dashed #bbb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 8px 16px;
+        }
+
+        .m-upload {
+            border: 2px dashed #bbb;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background: #fafafa;
+            color: #999;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .m-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ddd;
+            border: 2px solid #bbb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #888;
+            flex-shrink: 0;
+        }
+
+        .m-avatar.lg {
+            width: 64px;
+            height: 64px;
+            font-size: 26px;
+        }
+
+        .m-avatar.sm {
+            width: 28px;
+            height: 28px;
+            font-size: 11px;
+            border-width: 1px;
+        }
+
+        /* ITEM */
+        .m-item {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin: 8px 16px;
+            overflow: hidden;
+        }
+
+        .m-item-img {
+            height: 120px;
+            background: #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 12px;
+            font-weight: 600;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .m-item-body {
+            padding: 10px 12px;
+        }
+
+        .m-item-body h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .m-item-body .cat {
+            font-size: 10px;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .m-item-body .desc {
+            font-size: 11px;
+            color: #666;
+            margin: 4px 0;
+        }
+
+        .m-item-footer {
+            padding: 8px 12px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* CHAT */
+        .m-chat-msgs {
+            padding: 12px 16px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .m-chat-msg {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .m-chat-bubble {
+            background: #eee;
+            border-radius: 12px;
+            padding: 8px 12px;
+            max-width: 75%;
+        }
+
+        .m-chat-bubble .name {
+            font-size: 10px;
+            font-weight: 700;
+            color: #666;
+        }
+
+        .m-chat-bubble .text {
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .m-chat-input {
+            display: flex;
+            gap: 8px;
+            padding: 8px 16px;
+            border-top: 1px solid #ddd;
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        .m-chat-input input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .m-chat-input button {
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #333;
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* MSG LIST */
+        .m-msg-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .m-hero {
+            text-align: center;
+            padding: 32px 20px;
+            margin: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .m-hero h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .m-hero h1 span {
+            color: #888;
+        }
+
+        .m-hero p {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 16px;
+        }
+
+        /* FEATURE */
+        .m-feature {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 10px 0;
+        }
+
+        .m-feat-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #888;
+            flex-shrink: 0;
+        }
+
+        .m-feat-text h4 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .m-feat-text p {
+            font-size: 11px;
+            color: #888;
+        }
+
+        /* MY ITEM */
+        .m-myitem {
+            display: flex;
+            gap: 10px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 8px 16px;
+        }
+
+        .m-myitem-img {
+            width: 90px;
+            background: #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #aaa;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .m-myitem-body {
+            flex: 1;
+            padding: 10px;
+        }
+
+        .m-myitem-body h4 {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .m-myitem-body .cat {
+            font-size: 10px;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .m-toggle {
+            display: flex;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .m-toggle-btn {
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        .m-toggle-btn.active {
+            background: #333;
+            color: #fff;
+        }
+
+        /* SEARCH + PILLS */
+        .m-search {
+            margin: 8px 16px;
+        }
+
+        .m-search input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 13px;
+            background: #fff;
+            box-sizing: border-box;
+        }
+
+        .m-pills {
+            display: flex;
+            gap: 6px;
+            padding: 4px 16px;
+            overflow-x: auto;
+        }
+
+        .m-pill {
+            padding: 4px 12px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            background: #fff;
+        }
+
+        .m-pill.active {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+
+        /* TABS */
+        .m-tabs {
+            display: flex;
+            padding: 8px 16px;
+            gap: 4px;
+        }
+
+        .m-tab {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .m-tab.active {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="phone">
+        <div class="phone-notch"></div>
+
+        <!-- ==================== HOME ==================== -->
+        <div class="m-page active" id="m-home">
+            <div class="app-bar">
+                <div class="title">LostAndFound</div>
+                <div style="display:flex;gap:6px;">
+                    <div class="hamburger" onclick="toggleMenu()">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div class="icon-btn" onclick="go('profile')">J</div>
+                </div>
+            </div>
+            <div class="ham-menu" id="ham-home">
+                <a href="#" onclick="go('login')" style="color:#6366f1;">[Key] Login / Register</a>
+                <a href="#" onclick="go('items')">Catalog</a>
+                <a href="#" onclick="go('report')">Report Item</a>
+                <a href="#" onclick="go('my-items')">My Items</a>
+                <a href="#" onclick="go('admin')">Admin</a>
+            </div>
+            <div class="scroll-area">
+                <div class="m-hero">
+                    <div class="m-badge" style="margin-bottom:10px;">Community Platform</div>
+                    <h1>Lost something?<br /><span>Let's find it.</span></h1>
+                    <p>Report, track, and claim lost items across campus.</p>
+                    <div style="display:flex;gap:8px;justify-content:center;">
+                        <button class="m-btn primary sm" onclick="go('items')">Browse Items</button>
+                        <button class="m-btn sm" onclick="go('report')">Report a Find</button>
+                    </div>
+                </div>
+                <div class="m-section">How it Works</div>
+                <div class="m-card">
+                    <div class="m-feature">
+                        <div class="m-feat-icon">[Search]</div>
+                        <div class="m-feat-text">
+                            <h4>1. Search & Browse</h4>
+                            <p>Search the catalog using filters to find your item.</p>
+                        </div>
+                    </div>
+                    <div class="m-feature" style="border-top:1px solid #eee;">
+                        <div class="m-feat-icon">[Pin]</div>
+                        <div class="m-feat-text">
+                            <h4>2. Pin Locations</h4>
+                            <p>Reporters pin the exact location on a map.</p>
+                        </div>
+                    </div>
+                    <div class="m-feature" style="border-top:1px solid #eee;">
+                        <div class="m-feat-icon">[Shield]</div>
+                        <div class="m-feat-text">
+                            <h4>3. Secure Claims</h4>
+                            <p>Submit proof of ownership. Optionally pay a courier fee.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== LOGIN ==================== -->
+        <div class="m-page" id="m-login">
+            <div class="app-bar">
+                <div class="title">Sign In</div>
+            </div>
+            <div class="scroll-area">
+                <div class="m-card" style="text-align:center;margin-top:40px;">
+                    <div
+                        style="width:48px;height:48px;border-radius:50%;background:#eee;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#999;">
+                        [Key]</div>
+                    <div style="font-size:18px;font-weight:700;margin-bottom:4px;">Welcome Back</div>
+                    <div style="font-size:12px;color:#888;margin-bottom:16px;">Enter your credentials to sign in.</div>
+                    <div style="text-align:left;">
+                        <label class="m-label">Username</label>
+                        <input class="m-input" placeholder="Type your username" />
+                        <label class="m-label">Password</label>
+                        <input class="m-input" type="password" placeholder="Type your password" />
+                    </div>
+                    <button class="m-btn primary" style="margin-bottom:10px;">Sign In</button>
+                    <p style="font-size:12px;color:#888;">Don't have an account? <a href="#" onclick="go('register')"
+                            style="color:#333;font-weight:700;">Sign up</a></p>
+                    <div style="margin:12px 0;border-top:1px solid #eee;"><span
+                            style="background:#fff;padding:0 8px;position:relative;top:-8px;font-size:10px;color:#aaa;text-transform:uppercase;">Or
+                            continue with</span></div>
+                    <button class="m-btn">[G] Google</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== REGISTER ==================== -->
+        <div class="m-page" id="m-register">
+            <div class="app-bar">
+                <div class="title">Create Account</div>
+            </div>
+            <div class="scroll-area">
+                <div class="m-card" style="text-align:center;margin-top:40px;">
+                    <div
+                        style="width:48px;height:48px;border-radius:50%;background:#eee;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#999;">
+                        [User]</div>
+                    <div style="font-size:18px;font-weight:700;margin-bottom:4px;">Create an Account</div>
+                    <div style="font-size:12px;color:#888;margin-bottom:16px;">Enter your details to get started.</div>
+                    <div style="text-align:left;">
+                        <label class="m-label">Username</label>
+                        <input class="m-input" placeholder="Type your username" />
+                        <label class="m-label">Email</label>
+                        <input class="m-input" type="email" placeholder="Type your email" />
+                        <label class="m-label">Password</label>
+                        <input class="m-input" type="password" placeholder="Type your password" />
+                    </div>
+                    <button class="m-btn primary" style="margin-bottom:10px;">Create Account</button>
+                    <p style="font-size:12px;color:#888;">Already have an account? <a href="#" onclick="go('login')"
+                            style="color:#333;font-weight:700;">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ITEMS CATALOG ==================== -->
+        <div class="m-page" id="m-items">
+            <div class="app-bar">
+                <div class="title">Catalog</div>
+                <div style="display:flex;gap:6px;">
+                    <div class="hamburger" onclick="toggleMenu()">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div class="icon-btn" onclick="go('report')">[+]</div>
+                </div>
+            </div>
+            <div class="ham-menu" id="ham-items">
+                <a href="#" onclick="go('home')">Home</a>
+                <a href="#" onclick="go('report')">Report Item</a>
+                <a href="#" onclick="go('my-items')">My Items</a>
+                <a href="#" onclick="go('admin')">Admin</a>
+            </div>
+            <div class="scroll-area">
+                <div class="m-search"><input placeholder="Search items..." /></div>
+                <div class="m-pills">
+                    <div class="m-pill active">All</div>
+                    <div class="m-pill">Lost</div>
+                    <div class="m-pill">Found</div>
+                    <div class="m-pill">Electronics</div>
+                    <div class="m-pill">Clothing</div>
+                    <div class="m-pill">Documents</div>
+                </div>
+                <div class="m-item" onclick="go('item-detail')">
+                    <div class="m-item-img">[Image Placeholder]</div>
+                    <div class="m-item-body">
+                        <h3>Blue Hydro Flask</h3>
+                        <div class="cat">Valuables</div>
+                        <div class="desc">Lost near the library entrance, blue color.</div>
+                    </div>
+                    <div class="m-item-footer"><span class="m-badge">LOST</span><span
+                            style="font-size:10px;color:#aaa;">2/25/2026</span></div>
+                </div>
+                <div class="m-item">
+                    <div class="m-item-img">[Image Placeholder]</div>
+                    <div class="m-item-body">
+                        <h3>Found iPhone 13</h3>
+                        <div class="cat">Electronics</div>
+                        <div class="desc">Found in Room 301, black silicone case.</div>
+                    </div>
+                    <div class="m-item-footer"><span class="m-badge">FOUND</span><span
+                            style="font-size:10px;color:#aaa;">2/20/2026</span></div>
+                </div>
+                <div class="m-item">
+                    <div class="m-item-img">[Image Placeholder]</div>
+                    <div class="m-item-body">
+                        <h3>Student ID Card</h3>
+                        <div class="cat">Documents</div>
+                        <div class="desc">Found near the cafeteria.</div>
+                    </div>
+                    <div class="m-item-footer"><span class="m-badge">FOUND</span><span
+                            style="font-size:10px;color:#aaa;">2/18/2026</span></div>
+                </div>
+                <div class="m-item">
+                    <div class="m-item-img">[Image Placeholder]</div>
+                    <div class="m-item-body">
+                        <h3>Black Umbrella</h3>
+                        <div class="cat">Other</div>
+                        <div class="desc">Left in GLE building.</div>
+                    </div>
+                    <div class="m-item-footer"><span class="m-badge">LOST</span><span
+                            style="font-size:10px;color:#aaa;">2/15/2026</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ITEM DETAIL ==================== -->
+        <div class="m-page" id="m-item-detail">
+            <div class="app-bar">
+                <div class="icon-btn" onclick="go('items')">[<]< /div>
+                        <div class="title">Item Detail</div>
+                        <div style="width:32px;"></div>
+                </div>
+                <div class="scroll-area">
+                    <div class="m-placeholder" style="height:200px;">[Item Image Placeholder]</div>
+                    <div style="padding:12px 16px;">
+                        <div style="display:flex;gap:6px;margin-bottom:8px;"><span class="m-badge">LOST</span><span
+                                class="m-badge">VALUABLES</span></div>
+                        <h2 style="font-size:20px;font-weight:800;margin-bottom:4px;">Blue Hydro Flask</h2>
+                        <p style="font-size:11px;color:#aaa;margin-bottom:12px;">Posted 2/25/2026</p>
+                        <div style="font-size:13px;font-weight:700;margin-bottom:4px;">Description</div>
+                        <p style="font-size:13px;color:#666;margin-bottom:14px;">Lost near the library entrance, blue
+                            color with custom stickers. Last seen around 3 PM.</p>
+                        <div style="font-size:13px;font-weight:700;margin-bottom:4px;">Location</div>
+                        <p style="font-size:12px;color:#666;margin-bottom:6px;">[Pin] Near Library Entrance, CIT-U</p>
+                        <div class="m-placeholder" style="height:160px;margin:0 0 14px 0;">[Map View]</div>
+                        <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Reported By</div>
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+                            <div class="m-avatar">J</div>
+                            <div><strong style="font-size:13px;">john_doe</strong><br /><span
+                                    style="font-size:11px;color:#888;">john@email.com</span></div>
+                        </div>
+                        <div style="display:flex;gap:8px;">
+                            <button class="m-btn primary" style="flex:1;" onclick="go('claims')">File a Claim</button>
+                            <button class="m-btn" style="flex:1;" onclick="go('chat-private')">Message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== REPORT ITEM ==================== -->
+            <div class="m-page" id="m-report">
+                <div class="app-bar">
+                    <div class="icon-btn" onclick="go('home')">[<]< /div>
+                            <div class="title">Report Item</div>
+                            <div style="width:32px;"></div>
+                    </div>
+                    <div class="scroll-area">
+                        <div style="padding:12px 16px;">
+                            <label class="m-label">Title</label>
+                            <input class="m-input" placeholder="E.g. Blue Hydro Flask" />
+                            <label class="m-label">Status</label>
+                            <div style="display:flex;gap:6px;margin-bottom:10px;">
+                                <button class="m-btn sm primary" style="flex:1;">I lost this</button>
+                                <button class="m-btn sm" style="flex:1;">I found this</button>
+                            </div>
+                            <label class="m-label">Category</label>
+                            <select class="m-select">
+                                <option>Electronics</option>
+                                <option>Clothing</option>
+                                <option>Accessories</option>
+                                <option>Documents/IDs</option>
+                                <option>Other</option>
+                            </select>
+                            <label class="m-label">Description</label>
+                            <textarea class="m-textarea" placeholder="Color, brand, marks..."></textarea>
+                            <label class="m-label">Photo (Optional)</label>
+                            <div class="m-upload">[Upload] Tap to upload an image<br /><span
+                                    style="font-size:10px;">PNG, JPG up to 5MB</span></div>
+                            <label class="m-label">Location</label>
+                            <input class="m-input" placeholder="Where was this lost/found?" />
+                            <div class="m-placeholder" style="height:180px;margin:0 0 12px 0;">[Map Picker]</div>
+                            <button class="m-btn primary">Submit Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== FILE CLAIM ==================== -->
+                <div class="m-page" id="m-claims">
+                    <div class="app-bar">
+                        <div class="icon-btn" onclick="go('item-detail')">[<]< /div>
+                                <div class="title">File a Claim</div>
+                                <div style="width:32px;"></div>
+                        </div>
+                        <div class="scroll-area">
+                            <div style="padding:12px 16px;">
+                                <label class="m-label">Proof of Ownership</label>
+                                <textarea class="m-textarea"
+                                    placeholder="Describe distinguishing features..."></textarea>
+                                <label class="m-label">Upload Proof Image</label>
+                                <div class="m-upload">[Upload] Tap to upload proof<br /><span
+                                        style="font-size:10px;">PNG, JPG up to 5MB</span></div>
+                                <div
+                                    style="padding:16px;border:2px solid #6366f1;border-radius:8px;background:#eef2ff;margin-bottom:12px;">
+                                    <strong style="font-size:15px;color:#4338ca;">💳 Optional: Courier Fee</strong>
+                                    <p style="font-size:12px;color:#4f46e5;margin:6px 0;">Pay a small fee securely via
+                                        PayMongo to ship item
+                                        to you.</p>
+                                    <button class="m-btn primary sm"
+                                        style="background:#6366f1;border-color:#4f46e5;color:white;margin-top:8px;">[PayMongo
+                                        UI] Checkout</button>
+                                </div>
+                                <button class="m-btn primary">Submit Claim</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== GLOBAL CHAT ==================== -->
+                    <div class="m-page" id="m-chat-global">
+                        <div class="app-bar">
+                            <div class="title">Global Chat</div>
+                        </div>
+                        <div class="m-chat-msgs">
+                            <div class="m-chat-msg">
+                                <div class="m-avatar sm">A</div>
+                                <div class="m-chat-bubble">
+                                    <div class="name">alice_99</div>
+                                    <div class="text">Has anyone seen a blue water bottle near the library?</div>
+                                </div>
+                            </div>
+                            <div class="m-chat-msg">
+                                <div class="m-avatar sm">B</div>
+                                <div class="m-chat-bubble">
+                                    <div class="name">bob_smith</div>
+                                    <div class="text">I think I saw one at the front desk.</div>
+                                </div>
+                            </div>
+                            <div class="m-chat-msg">
+                                <div class="m-avatar sm">J</div>
+                                <div class="m-chat-bubble">
+                                    <div class="name">john_doe</div>
+                                    <div class="text">Check the catalog, someone posted a found water bottle!</div>
+                                </div>
+                            </div>
+                            <div class="m-chat-msg">
+                                <div class="m-avatar sm">M</div>
+                                <div class="m-chat-bubble">
+                                    <div class="name">maria_g</div>
+                                    <div class="text">Yeah I posted it. It's the blue Hydro Flask.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-chat-input"><input placeholder="Type a message..." /><button>Send</button></div>
+                    </div>
+
+                    <!-- ==================== PRIVATE CHAT ==================== -->
+                    <div class="m-page" id="m-chat-private">
+                        <div class="app-bar">
+                            <div class="icon-btn" onclick="go('messages')">[<]< /div>
+                                    <div style="display:flex;align-items:center;gap:8px;">
+                                        <div class="m-avatar sm">M</div>
+                                        <div><strong style="font-size:13px;">maria_g</strong><br /><span
+                                                style="font-size:10px;color:#888;">Re: Blue Hydro Flask</span></div>
+                                    </div>
+                                    <div style="width:32px;"></div>
+                            </div>
+                            <div class="m-chat-msgs">
+                                <div class="m-chat-msg">
+                                    <div class="m-avatar sm">J</div>
+                                    <div class="m-chat-bubble">
+                                        <div class="name">john_doe (You)</div>
+                                        <div class="text">Hi, I think the Hydro Flask you found is mine!</div>
+                                    </div>
+                                </div>
+                                <div class="m-chat-msg">
+                                    <div class="m-avatar sm">M</div>
+                                    <div class="m-chat-bubble">
+                                        <div class="name">maria_g</div>
+                                        <div class="text">Can you describe it more? Any stickers?</div>
+                                    </div>
+                                </div>
+                                <div class="m-chat-msg">
+                                    <div class="m-avatar sm">J</div>
+                                    <div class="m-chat-bubble">
+                                        <div class="name">john_doe (You)</div>
+                                        <div class="text">Yes, CIT-U sticker and a cat sticker on the bottom.</div>
+                                    </div>
+                                </div>
+                                <div class="m-chat-msg">
+                                    <div class="m-avatar sm">M</div>
+                                    <div class="m-chat-bubble">
+                                        <div class="name">maria_g</div>
+                                        <div class="text">That's the one! File a claim and we'll arrange pickup.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m-chat-input"><input placeholder="Type a message..." /><button>Send</button>
+                            </div>
+                        </div>
+
+                        <!-- ==================== MESSAGES ==================== -->
+                        <div class="m-page" id="m-messages">
+                            <div class="app-bar">
+                                <div class="title">Messages</div>
+                            </div>
+                            <div class="scroll-area">
+                                <div class="m-msg-item" onclick="go('chat-private')">
+                                    <div class="m-avatar">M</div>
+                                    <div style="flex:1;margin-left:2px;">
+                                        <div style="font-weight:700;font-size:13px;">maria_g <span class="m-badge"
+                                                style="font-size:8px;">Hydro Flask</span></div>
+                                        <div style="font-size:11px;color:#888;">That's the one! File a claim...</div>
+                                    </div><span style="font-size:10px;color:#aaa;">2m</span>
+                                </div>
+                                <div class="m-msg-item">
+                                    <div class="m-avatar">B</div>
+                                    <div style="flex:1;margin-left:2px;">
+                                        <div style="font-weight:700;font-size:13px;">bob_smith <span class="m-badge"
+                                                style="font-size:8px;">iPhone 13</span></div>
+                                        <div style="font-size:11px;color:#888;">Is the case black silicone?</div>
+                                    </div><span style="font-size:10px;color:#aaa;">1h</span>
+                                </div>
+                                <div class="m-msg-item">
+                                    <div class="m-avatar">A</div>
+                                    <div style="flex:1;margin-left:2px;">
+                                        <div style="font-weight:700;font-size:13px;">alice_99 <span class="m-badge"
+                                                style="font-size:8px;">Student ID</span></div>
+                                        <div style="font-size:11px;color:#888;">Thanks, I'll pick it up tomorrow</div>
+                                    </div><span style="font-size:10px;color:#aaa;">3h</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==================== MY ITEMS ==================== -->
+                        <div class="m-page" id="m-my-items">
+                            <div class="app-bar">
+                                <div class="title">My Items</div>
+                                <div class="icon-btn" onclick="go('report')">[+]</div>
+                            </div>
+                            <div class="scroll-area">
+                                <div class="m-myitem">
+                                    <div class="m-myitem-img">[Img]</div>
+                                    <div class="m-myitem-body">
+                                        <h4>Blue Hydro Flask</h4>
+                                        <div class="cat">Valuables</div>
+                                        <div
+                                            style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                                            <div class="m-toggle"><button
+                                                    class="m-toggle-btn active">LOST</button><button
+                                                    class="m-toggle-btn">FOUND</button><button
+                                                    class="m-toggle-btn">DONE</button></div>
+                                            <button class="m-btn sm"
+                                                style="padding:4px 8px;font-size:10px;">[X]</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="m-myitem">
+                                    <div class="m-myitem-img">[Img]</div>
+                                    <div class="m-myitem-body">
+                                        <h4>Found iPhone 13</h4>
+                                        <div class="cat">Electronics</div>
+                                        <div
+                                            style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                                            <div class="m-toggle"><button class="m-toggle-btn">LOST</button><button
+                                                    class="m-toggle-btn active">FOUND</button><button
+                                                    class="m-toggle-btn">DONE</button></div>
+                                            <button class="m-btn sm"
+                                                style="padding:4px 8px;font-size:10px;">[X]</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="m-myitem">
+                                    <div class="m-myitem-img">[Img]</div>
+                                    <div class="m-myitem-body">
+                                        <h4>Red Jacket</h4>
+                                        <div class="cat">Clothing</div>
+                                        <div
+                                            style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                                            <div class="m-toggle"><button class="m-toggle-btn">LOST</button><button
+                                                    class="m-toggle-btn">FOUND</button><button
+                                                    class="m-toggle-btn active">DONE</button></div>
+                                            <button class="m-btn sm"
+                                                style="padding:4px 8px;font-size:10px;">[X]</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==================== PROFILE ==================== -->
+                        <div class="m-page" id="m-profile">
+                            <div class="app-bar">
+                                <div class="title">Profile</div>
+                            </div>
+                            <div class="scroll-area">
+                                <div style="text-align:center;padding:20px 16px;">
+                                    <div class="m-avatar lg" style="margin:0 auto 10px;">J</div>
+                                    <div style="font-size:18px;font-weight:800;">john_doe</div>
+                                    <div style="font-size:12px;color:#888;margin-bottom:6px;">john@email.com</div>
+                                    <span class="m-badge">USER</span>
+                                </div>
+                                <div style="display:flex;gap:8px;padding:0 16px;margin-bottom:16px;">
+                                    <div class="m-card" style="flex:1;text-align:center;margin:0;">
+                                        <div style="font-size:10px;color:#888;">Reports</div>
+                                        <div style="font-size:22px;font-weight:800;">3</div>
+                                    </div>
+                                    <div class="m-card" style="flex:1;text-align:center;margin:0;">
+                                        <div style="font-size:10px;color:#888;">Claims</div>
+                                        <div style="font-size:22px;font-weight:800;">1</div>
+                                    </div>
+                                    <div class="m-card" style="flex:1;text-align:center;margin:0;">
+                                        <div style="font-size:10px;color:#888;">Warnings</div>
+                                        <div style="font-size:22px;font-weight:800;">0</div>
+                                    </div>
+                                </div>
+                                <div class="m-section">My Reported Items</div>
+                                <div class="m-flat"
+                                    style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div><strong style="font-size:13px;">Blue Hydro Flask</strong><br /><span
+                                            style="font-size:11px;color:#888;">2/25/2026</span></div><span
+                                        class="m-badge">LOST</span>
+                                </div>
+                                <div class="m-flat"
+                                    style="display:flex;justify-content:space-between;align-items:center;">
+                                    <div><strong style="font-size:13px;">Found iPhone 13</strong><br /><span
+                                            style="font-size:11px;color:#888;">2/20/2026</span></div><span
+                                        class="m-badge">FOUND</span>
+                                </div>
+                                <div style="padding:16px;">
+                                    <button class="m-btn" onclick="go('login')">[Logout] Sign Out</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ==================== ADMIN ==================== -->
+                        <div class="m-page" id="m-admin">
+                            <div class="app-bar">
+                                <div class="icon-btn" onclick="go('home')">[<]< /div>
+                                        <div class="title">Admin Panel</div>
+                                        <div style="width:32px;"></div>
+                                </div>
+                                <div class="scroll-area">
+                                    <div class="m-tabs">
+                                        <div class="m-tab active" onclick="adminTab('users')">Users</div>
+                                        <div class="m-tab" onclick="adminTab('posts')">Posts</div>
+                                    </div>
+                                    <div id="m-admin-users">
+                                        <div class="m-flat"
+                                            style="display:flex;justify-content:space-between;align-items:center;">
+                                            <div><strong style="font-size:13px;">john_doe</strong><br /><span
+                                                    style="font-size:10px;color:#888;">john@email.com</span></div>
+                                            <div style="display:flex;gap:4px;"><button class="m-btn sm"
+                                                    style="padding:4px 8px;font-size:10px;">Warn</button><button
+                                                    class="m-btn sm"
+                                                    style="padding:4px 8px;font-size:10px;">Ban</button></div>
+                                        </div>
+                                        <div class="m-flat"
+                                            style="display:flex;justify-content:space-between;align-items:center;">
+                                            <div><strong style="font-size:13px;">alice_99</strong> <span class="m-badge"
+                                                    style="font-size:8px;">1 warn</span><br /><span
+                                                    style="font-size:10px;color:#888;">alice@email.com</span></div>
+                                            <div style="display:flex;gap:4px;"><button class="m-btn sm"
+                                                    style="padding:4px 8px;font-size:10px;">Warn</button><button
+                                                    class="m-btn sm"
+                                                    style="padding:4px 8px;font-size:10px;">Ban</button></div>
+                                        </div>
+                                        <div class="m-flat"
+                                            style="display:flex;justify-content:space-between;align-items:center;">
+                                            <div><strong style="font-size:13px;">bob_smith</strong> <span
+                                                    class="m-badge dark" style="font-size:8px;">Banned</span><br /><span
+                                                    style="font-size:10px;color:#888;">bob@email.com</span></div>
+                                            <div style="display:flex;gap:4px;"><button class="m-btn sm"
+                                                    style="padding:4px 8px;font-size:10px;">Unban</button></div>
+                                        </div>
+                                    </div>
+                                    <div id="m-admin-posts" style="display:none;">
+                                        <div class="m-flat"
+                                            style="display:flex;justify-content:space-between;align-items:center;">
+                                            <div><strong style="font-size:13px;">Blue Hydro Flask</strong> <span
+                                                    class="m-badge" style="font-size:8px;">LOST</span><br /><span
+                                                    style="font-size:10px;color:#888;">By: john_doe</span></div>
+                                            <button class="m-btn sm" style="padding:4px 8px;font-size:10px;">[X]
+                                                Delete</button>
+                                        </div>
+                                        <div class="m-flat"
+                                            style="display:flex;justify-content:space-between;align-items:center;">
+                                            <div><strong style="font-size:13px;">Found iPhone 13</strong> <span
+                                                    class="m-badge" style="font-size:8px;">FOUND</span><br /><span
+                                                    style="font-size:10px;color:#888;">By: john_doe</span></div>
+                                            <button class="m-btn sm" style="padding:4px 8px;font-size:10px;">[X]
+                                                Delete</button>
+                                        </div>
+                                        <div class="m-flat"
+                                            style="display:flex;justify-content:space-between;align-items:center;">
+                                            <div><strong style="font-size:13px;">Student ID Card</strong> <span
+                                                    class="m-badge" style="font-size:8px;">FOUND</span><br /><span
+                                                    style="font-size:10px;color:#888;">By: maria_g</span></div>
+                                            <button class="m-btn sm" style="padding:4px 8px;font-size:10px;">[X]
+                                                Delete</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BOTTOM NAVIGATION -->
+                            <div class="bottom-nav">
+                                <div class="nav-item active" onclick="go('home')" id="mnav-home">
+                                    <div class="nav-icon">[H]</div>
+                                    <div class="nav-label">Home</div>
+                                </div>
+                                <div class="nav-item" onclick="go('items')" id="mnav-items">
+                                    <div class="nav-icon">[C]</div>
+                                    <div class="nav-label">Catalog</div>
+                                </div>
+                                <div class="nav-item" onclick="go('chat-global')" id="mnav-chat-global">
+                                    <div class="nav-icon">[Ch]</div>
+                                    <div class="nav-label">Chat</div>
+                                </div>
+                                <div class="nav-item" onclick="go('messages')" id="mnav-messages">
+                                    <div class="nav-icon">[M]</div>
+                                    <div class="nav-label">Messages</div>
+                                </div>
+                                <div class="nav-item" onclick="go('profile')" id="mnav-profile">
+                                    <div class="nav-icon">[P]</div>
+                                    <div class="nav-label">Profile</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <script>
+                            function go(pageId) {
+                                // Hide all pages
+                                document.querySelectorAll('.m-page').forEach(p => p.classList.remove('active'));
+                                // Close all hamburger menus
+                                document.querySelectorAll('.ham-menu').forEach(m => m.classList.remove('open'));
+                                // Remove active from bottom nav
+                                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+                                // Show target page
+                                var page = document.getElementById('m-' + pageId);
+                                if (page) page.classList.add('active');
+
+                                // Highlight bottom nav if applicable
+                                var nav = document.getElementById('mnav-' + pageId);
+                                if (nav) nav.classList.add('active');
+                            }
+
+                            function toggleMenu() {
+                                // Find the ham-menu inside the currently active page
+                                var activePage = document.querySelector('.m-page.active');
+                                if (activePage) {
+                                    var menu = activePage.querySelector('.ham-menu');
+                                    if (menu) menu.classList.toggle('open');
+                                }
+                            }
+
+                            function adminTab(tab) {
+                                document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+                                if (tab === 'users') {
+                                    document.getElementById('m-admin-users').style.display = 'block';
+                                    document.getElementById('m-admin-posts').style.display = 'none';
+                                    document.querySelectorAll('.m-tab')[0].classList.add('active');
+                                } else {
+                                    document.getElementById('m-admin-users').style.display = 'none';
+                                    document.getElementById('m-admin-posts').style.display = 'block';
+                                    document.querySelectorAll('.m-tab')[1].classList.add('active');
+                                }
+                            }
+                        </script>
+
+</body>
+
+</html>

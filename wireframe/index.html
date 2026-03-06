@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LostAndFound - Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        /* NAV */
+        nav {
+            background: #fff;
+            border-bottom: 2px solid #ccc;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        nav .logo span {
+            color: #555;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav .links a {
+            text-decoration: none;
+            color: #333;
+            padding: 6px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        nav .links a:hover,
+        nav .links a.active {
+            background: #333;
+            color: #fff;
+        }
+
+        nav .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            border: 2px solid #999;
+        }
+
+        /* PAGE CONTAINER */
+        .page {
+            display: none;
+            min-height: calc(100vh - 56px);
+            padding: 32px 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* CARDS */
+        .card {
+            background: #fff;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .card-header {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 16px;
+        }
+
+        /* BADGE */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid #aaa;
+            background: #eee;
+        }
+
+        .badge.dark {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+
+        /* FORM */
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #555;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fafafa;
+            margin-bottom: 12px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 10px 20px;
+            border: 2px solid #333;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #fff;
+            color: #333;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background: #eee;
+        }
+
+        .btn.primary {
+            background: #333;
+            color: #fff;
+        }
+
+        .btn.primary:hover {
+            background: #555;
+        }
+
+        .btn.danger {
+            background: #fff;
+            color: #333;
+            border-color: #999;
+        }
+
+        .btn.sm {
+            padding: 5px 12px;
+            font-size: 12px;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            color: #666;
+        }
+
+        /* GRID */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* TAB */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 8px 20px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .tab-btn.active {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+
+        /* PAGE TITLE */
+        .page-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 24px;
+        }
+
+        /* PLACEHOLDER BOX */
+        .placeholder-box {
+            background: #e8e8e8;
+            border: 2px dashed #bbb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* CHAT */
+        .chat-container {
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 14px 16px;
+            border-bottom: 2px solid #ccc;
+            font-weight: 700;
+            background: #f8f8f8;
+        }
+
+        .chat-messages {
+            padding: 16px;
+            min-height: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .chat-msg {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-msg .avatar-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .chat-msg .bubble {
+            background: #f0f0f0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            max-width: 70%;
+        }
+
+        .chat-msg .bubble .name {
+            font-size: 11px;
+            font-weight: 700;
+            color: #555;
+        }
+
+        .chat-msg .bubble .text {
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            border-top: 2px solid #ccc;
+            background: #f8f8f8;
+        }
+
+        .chat-input input {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            background: #fff;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #888;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #777;
+            max-width: 500px;
+            margin: 0 auto 24px;
+        }
+
+        /* FEATURE CARDS */
+        .feature {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .feature .icon-box {
+            width: 56px;
+            height: 56px;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: #f5f5f5;
+        }
+
+        .feature h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .feature p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* PROFILE */
+        .profile-card {
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #ddd;
+            border: 3px solid #aaa;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: #888;
+        }
+
+        /* SIDEBAR LAYOUT */
+        .sidebar-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 24px;
+        }
+
+        /* MESSAGE LIST */
+        .msg-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            align-items: center;
+        }
+
+        .msg-item:hover {
+            background: #f5f5f5;
+        }
+
+        .msg-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .msg-info {
+            flex: 1;
+        }
+
+        .msg-info .name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .msg-info .preview {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* ITEM CARD */
+        .item-card {
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .item-card .img-placeholder {
+            height: 140px;
+            background: #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 2px solid #ccc;
+        }
+
+        .item-card .item-body {
+            padding: 14px;
+        }
+
+        .item-card .item-body h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .item-card .item-body .cat {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .item-card .item-body .desc {
+            font-size: 12px;
+            color: #666;
+            margin: 8px 0;
+        }
+
+        .item-card .item-footer {
+            padding: 10px 14px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* SEARCH */
+        .search-bar {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-bar input {
+            padding-left: 36px;
+            margin-bottom: 0;
+        }
+
+        .search-bar::before {
+            content: "Search";
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: #999;
+            font-weight: 600;
+        }
+
+        /* FILTER ROW */
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* STATUS TOGGLE */
+        .status-toggle {
+            display: flex;
+            background: #f0f0f0;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .status-toggle .toggle-btn {
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        .status-toggle .toggle-btn.active {
+            background: #333;
+            color: #fff;
+        }
+
+        /* MAP PLACEHOLDER */
+        .map-placeholder {
+            height: 250px;
+            background: #e0e0e0;
+            border: 2px dashed #bbb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* UPLOAD AREA */
+        .upload-area {
+            border: 2px dashed #bbb;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            background: #fafafa;
+            color: #999;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* MY ITEMS ROW */
+        .my-item-row {
+            display: flex;
+            gap: 16px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            margin-bottom: 12px;
+        }
+
+        .my-item-row .img-side {
+            width: 160px;
+            background: #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .my-item-row .content-side {
+            flex: 1;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+        }
+
+        .pagination .page-info {
+            font-size: 13px;
+            color: #888;
+            font-weight: 600;
+        }
+
+        /* =============================================
+           HAMBURGER MENU — MOBILE ONLY (new additions)
+           ============================================= */
+
+        .hamburger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 36px;
+            height: 36px;
+            background: none;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .hamburger-btn span {
+            display: block;
+            height: 2px;
+            background: #333;
+            border-radius: 2px;
+            transition: all 0.25s ease;
+        }
+
+        /* Animate to X when open */
+        .hamburger-btn.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger-btn.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile dropdown menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 57px;
+            /* height of navbar */
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-bottom: 2px solid #ccc;
+            z-index: 99;
+            flex-direction: column;
+            padding: 12px 16px;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: #333;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu a.active {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+
+        /* Mobile overlay to close menu on outside click */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            top: 57px;
+            z-index: 98;
+        }
+
+        .mobile-overlay.open {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+
+            /* Hide desktop nav links, show hamburger */
+            nav .links {
+                display: none;
+            }
+
+            .hamburger-btn {
+                display: flex;
+            }
+
+            /* Responsive grids */
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-layout {
+                grid-template-columns: 1fr;
+            }
+
+            /* Hero title smaller on mobile */
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            /* My items row stack on mobile */
+            .my-item-row {
+                flex-direction: column;
+            }
+
+            .my-item-row .img-side {
+                width: 100%;
+                height: 120px;
+            }
+
+            /* Admin table scroll on mobile */
+            .card table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            /* Page padding tighter on mobile */
+            .page {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo"><span>Lost</span>&amp;<span>Found</span></div>
+        <div class="links">
+            <a href="#" onclick="showPage('home')" id="nav-home">Home</a>
+            <a href="#" onclick="showPage('items')" id="nav-items">Catalog</a>
+            <a href="#" onclick="showPage('report')" id="nav-report">Report Item</a>
+            <a href="#" onclick="showPage('my-items')" id="nav-my-items">My Items</a>
+            <a href="#" onclick="showPage('chat-global')" id="nav-chat-global">Global Chat</a>
+            <a href="#" onclick="showPage('messages')" id="nav-messages">Messages</a>
+            <a href="#" onclick="showPage('admin')" id="nav-admin">Admin</a>
+            <a href="#" onclick="showPage('login')" id="nav-login" style="font-weight:700;color:#6366f1;">Login</a>
+            <a href="#" onclick="showPage('profile')" id="nav-profile">
+                <div class="avatar">J</div>
+            </a>
+        </div>
+        <!-- Hamburger button (mobile only) -->
+        <button class="hamburger-btn" id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile dropdown menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#" onclick="showPage('home'); closeMobileMenu();" id="mob-nav-home">[Home] Home</a>
+        <a href="#" onclick="showPage('items'); closeMobileMenu();" id="mob-nav-items">[List] Catalog</a>
+        <a href="#" onclick="showPage('report'); closeMobileMenu();" id="mob-nav-report">[Edit] Report Item</a>
+        <a href="#" onclick="showPage('my-items'); closeMobileMenu();" id="mob-nav-my-items">[Box] My Items</a>
+        <a href="#" onclick="showPage('chat-global'); closeMobileMenu();" id="mob-nav-chat-global">[Chat] Global
+            Chat</a>
+        <a href="#" onclick="showPage('messages'); closeMobileMenu();" id="mob-nav-messages">[Mail] Messages</a>
+        <a href="#" onclick="showPage('admin'); closeMobileMenu();" id="mob-nav-admin">[Shield] Admin</a>
+        <a href="#" onclick="showPage('login'); closeMobileMenu();" id="mob-nav-login">[Key] Login / Register</a>
+        <a href="#" onclick="showPage('profile'); closeMobileMenu();" id="mob-nav-profile">[User] Profile (john_doe)</a>
+    </div>
+    <!-- Overlay to close menu when tapping outside -->
+    <div class="mobile-overlay" id="mobile-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- ==================== HOME ==================== -->
+    <div class="page active" id="page-home">
+        <div class="hero">
+            <div class="badge" style="margin-bottom:16px;">New Community Platform</div>
+            <h1>Lost something?<br /><span>Let's find it together.</span></h1>
+            <p>The smartest, fastest community-driven platform to report found items, track your lost belongings, and
+                securely claim what's yours.</p>
+            <div style="display:flex;gap:12px;justify-content:center">
+                <button class="btn primary" onclick="showPage('items')">Browse Items →</button>
+                <button class="btn" onclick="showPage('report')">Report a Find</button>
+            </div>
+        </div>
+        <div style="text-align:center;margin-bottom:12px;">
+            <h2 style="font-size:24px;font-weight:700;margin-bottom:4px;">How it Works</h2>
+            <p style="color:#888;font-size:14px;">Seamless integration for returning your valuables securely.</p>
+        </div>
+        <div class="grid-3" style="margin-top:20px;">
+            <div class="card feature">
+                <div class="icon-box">[Search]</div>
+                <h3>1. Search & Browse</h3>
+                <p>Search the catalog using rich filters to find your item.</p>
+            </div>
+            <div class="card feature">
+                <div class="icon-box">[Pin]</div>
+                <h3>2. Pin Locations</h3>
+                <p>Reporters pin the exact location on an interactive map.</p>
+            </div>
+            <div class="card feature">
+                <div class="icon-box">[Shield]</div>
+                <h3>3. Secure Claims</h3>
+                <p>Submit private proof of ownership. Optionally pay a courier fee.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIN ==================== -->
+    <div class="page" id="page-login">
+        <div style="max-width:400px;margin:60px auto;">
+            <div class="card" style="text-align:center;">
+                <div
+                    style="width:48px;height:48px;border-radius:50%;background:#eee;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#999;">
+                    [Key]</div>
+                <div class="card-header">Welcome Back</div>
+                <div class="card-desc">Enter your credentials to access your account.</div>
+                <label>Username</label>
+                <input type="text" placeholder="Type your username" />
+                <label>Password</label>
+                <input type="password" placeholder="Type your password" />
+                <button class="btn primary" style="width:100%;justify-content:center;margin-bottom:12px;">Sign
+                    in</button>
+                <p style="font-size:13px;color:#888;">Don't have an account? <a href="#" onclick="showPage('register')"
+                        style="color:#333;font-weight:700;">Sign up</a></p>
+                <div style="margin:16px 0;border-top:1px solid #ddd;position:relative;"><span
+                        style="background:#fff;padding:0 10px;position:relative;top:-10px;font-size:11px;color:#aaa;text-transform:uppercase;">Or
+                        continue with</span></div>
+                <button class="btn" style="width:100%;justify-content:center;">[G] Google</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== REGISTER ==================== -->
+    <div class="page" id="page-register">
+        <div style="max-width:400px;margin:60px auto;">
+            <div class="card" style="text-align:center;">
+                <div
+                    style="width:48px;height:48px;border-radius:50%;background:#eee;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#999;">
+                    [User]</div>
+                <div class="card-header">Create an Account</div>
+                <div class="card-desc">Enter your credentials below to get started.</div>
+                <label>Username</label>
+                <input type="text" placeholder="Type your username" />
+                <label>Email</label>
+                <input type="email" placeholder="Type your email" />
+                <label>Password</label>
+                <input type="password" placeholder="Type your password" />
+                <button class="btn primary" style="width:100%;justify-content:center;margin-bottom:12px;">Create
+                    Account</button>
+                <p style="font-size:13px;color:#888;">Already have an account? <a href="#" onclick="showPage('login')"
+                        style="color:#333;font-weight:700;">Sign in instead</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PROFILE ==================== -->
+    <div class="page" id="page-profile">
+        <div class="sidebar-layout">
+            <div>
+                <div class="card profile-card">
+                    <div class="profile-avatar">J</div>
+                    <div class="card-header" style="text-align:center;">john_doe</div>
+                    <div class="card-desc" style="text-align:center;"><a href="/cdn-cgi/l/email-protection"
+                            class="__cf_email__"
+                            data-cfemail="bdd7d2d5d3fdd8d0dcd4d193ded2d0">[email&#160;protected]</a></div>
+                    <div style="text-align:center;margin-bottom:12px;">
+                        <span class="badge">USER</span>
+                    </div>
+                    <div
+                        style="border-top:1px solid #eee;padding-top:12px;display:flex;justify-content:space-between;font-size:13px;">
+                        <span style="color:#888;">Reports</span><strong>3</strong>
+                    </div>
+                    <div
+                        style="border-bottom:1px solid #eee;padding:8px 0;display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px;">
+                        <span style="color:#888;">Claims</span><strong>1</strong>
+                    </div>
+                    <button class="btn" style="width:100%;justify-content:center;">[Logout] Sign Out</button>
+                </div>
+            </div>
+            <div>
+                <div class="grid-2" style="margin-bottom:24px;">
+                    <div class="card" style="display:flex;align-items:center;gap:12px;">
+                        <div
+                            style="width:48px;height:48px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#999;">
+                            [Box]</div>
+                        <div>
+                            <div style="font-size:13px;color:#888;">Items Reported</div>
+                            <div style="font-size:22px;font-weight:800;">3</div>
+                        </div>
+                    </div>
+                    <div class="card" style="display:flex;align-items:center;gap:12px;">
+                        <div
+                            style="width:48px;height:48px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#999;">
+                            [Alert]</div>
+                        <div>
+                            <div style="font-size:13px;color:#888;">Active Claims</div>
+                            <div style="font-size:22px;font-weight:800;">1</div>
+                        </div>
+                    </div>
+                </div>
+                <h2 style="font-size:18px;font-weight:700;margin-bottom:12px;">My Reported Items</h2>
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div><strong>Lost Blue Hydro Flask</strong><br /><span
+                                style="font-size:12px;color:#888;">Reported on 2/25/2026</span></div><span
+                            class="badge">LOST</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div><strong>Found iPhone 13</strong><br /><span style="font-size:12px;color:#888;">Reported on
+                                2/20/2026</span></div><span class="badge">FOUND</span>
+                    </div>
+                </div>
+                <div class="pagination">
+                    <button class="btn sm" disabled>← Previous</button>
+                    <span class="page-info">Page 1 of 2</span>
+                    <button class="btn sm">Next →</button>
+                </div>
+                <h2 style="font-size:18px;font-weight:700;margin:24px 0 12px;">My Active Claims</h2>
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div><strong>Claim for Item #2</strong><br /><span style="font-size:12px;color:#888;">Submitted
+                                on 2/22/2026</span></div><span class="badge">PENDING</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ITEMS CATALOG ==================== -->
+    <div class="page" id="page-items">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div>
+                <div class="page-title">Lost & Found Hub</div>
+                <div class="page-subtitle" style="margin-bottom:0;">Browse and find items that have been reported across
+                    campus.</div>
+            </div>
+            <button class="btn primary" onclick="showPage('report')">Report an Item</button>
+        </div>
+        <div class="search-bar"><input type="text" placeholder="Search by title, description, or location..." /></div>
+        <div class="filter-row">
+            <button class="btn sm active">All</button>
+            <button class="btn sm">Lost</button>
+            <button class="btn sm">Found</button>
+            <span style="margin-left:auto;font-size:13px;color:#888;font-weight:600;">Category:</span>
+            <select style="width:auto;margin-bottom:0;padding:5px 10px;font-size:12px;">
+                <option>All Categories</option>
+                <option>Electronics</option>
+                <option>Clothing</option>
+                <option>Documents/ID</option>
+                <option>Valuables</option>
+                <option>Other</option>
+            </select>
+            <span style="font-size:13px;color:#888;font-weight:600;">Sort:</span>
+            <select style="width:auto;margin-bottom:0;padding:5px 10px;font-size:12px;">
+                <option>Newest First</option>
+                <option>Oldest First</option>
+                <option>Title A → Z</option>
+                <option>Title Z → A</option>
+            </select>
+        </div>
+        <div class="grid-3">
+            <div class="item-card">
+                <div class="img-placeholder">[Image Placeholder]</div>
+                <div class="item-body">
+                    <h3>Blue Hydro Flask</h3>
+                    <div class="cat">Valuables</div>
+                    <div class="desc">Lost near the library entrance, blue color with stickers.</div>
+                </div>
+                <div class="item-footer"><span class="badge">LOST</span><span
+                        style="font-size:11px;color:#aaa;">2/25/2026</span></div>
+            </div>
+            <div class="item-card">
+                <div class="img-placeholder">[Image Placeholder]</div>
+                <div class="item-body">
+                    <h3>Found iPhone 13</h3>
+                    <div class="cat">Electronics</div>
+                    <div class="desc">Found in Room 301, has a black silicone case.</div>
+                </div>
+                <div class="item-footer"><span class="badge">FOUND</span><span
+                        style="font-size:11px;color:#aaa;">2/20/2026</span></div>
+            </div>
+            <div class="item-card">
+                <div class="img-placeholder">[Image Placeholder]</div>
+                <div class="item-body">
+                    <h3>Student ID Card</h3>
+                    <div class="cat">Documents</div>
+                    <div class="desc">Found a CIT-U student ID near the cafeteria.</div>
+                </div>
+                <div class="item-footer"><span class="badge">FOUND</span><span
+                        style="font-size:11px;color:#aaa;">2/18/2026</span></div>
+            </div>
+            <div class="item-card">
+                <div class="img-placeholder">[Image Placeholder]</div>
+                <div class="item-body">
+                    <h3>Black Umbrella</h3>
+                    <div class="cat">Other</div>
+                    <div class="desc">Left in GLE building, automatic open type.</div>
+                </div>
+                <div class="item-footer"><span class="badge">LOST</span><span
+                        style="font-size:11px;color:#aaa;">2/15/2026</span></div>
+            </div>
+            <div class="item-card">
+                <div class="img-placeholder">[Image Placeholder]</div>
+                <div class="item-body">
+                    <h3>AirPods Pro Case</h3>
+                    <div class="cat">Electronics</div>
+                    <div class="desc">White AirPods Pro case found in the gym.</div>
+                </div>
+                <div class="item-footer"><span class="badge">FOUND</span><span
+                        style="font-size:11px;color:#aaa;">2/12/2026</span></div>
+            </div>
+            <div class="item-card">
+                <div class="img-placeholder">[Image Placeholder]</div>
+                <div class="item-body">
+                    <h3>Red Jacket</h3>
+                    <div class="cat">Clothing</div>
+                    <div class="desc">North Face red jacket, size M, was in the auditorium.</div>
+                </div>
+                <div class="item-footer"><span class="badge">RESOLVED</span><span
+                        style="font-size:11px;color:#aaa;">2/10/2026</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ITEM DETAIL ==================== -->
+    <div class="page" id="page-item-detail">
+        <div class="card" style="max-width:800px;margin:0 auto;">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:16px;">
+                <div>
+                    <div class="page-title">Blue Hydro Flask</div>
+                    <div style="display:flex;gap:8px;align-items:center;margin-top:4px;">
+                        <span class="badge">LOST</span>
+                        <span class="badge">VALUABLES</span>
+                        <span style="font-size:12px;color:#aaa;">Posted 2/25/2026</span>
+                    </div>
+                </div>
+            </div>
+            <div class="placeholder-box" style="height:280px;margin-bottom:16px;">[Item Image Placeholder]</div>
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Description</h3>
+            <p style="font-size:14px;color:#666;margin-bottom:20px;">Lost near the library entrance, blue color with
+                custom stickers. Last seen around 3 PM. Please contact if found.</p>
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Location</h3>
+            <p style="font-size:13px;color:#666;margin-bottom:8px;">[Pin] Near Library Entrance, CIT-U Campus</p>
+            <div class="map-placeholder" style="margin-bottom:20px;">[Map Placeholder - Leaflet/OpenStreetMap]</div>
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:6px;">Reported By</h3>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+                <div class="avatar">J</div>
+                <div><strong>john_doe</strong><br /><span style="font-size:12px;color:#888;"><a
+                            href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                            data-cfemail="a9c3c6c1c7e9ccc4c8c0c587cac6c4">[email&#160;protected]</a></span></div>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button class="btn primary" onclick="showPage('claims-new')">File a Claim</button>
+                <button class="btn" onclick="showPage('chat-private')">[Chat] Message Reporter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== REPORT ITEM ==================== -->
+    <div class="page" id="page-report">
+        <div class="card" style="max-width:600px;margin:0 auto;">
+            <div class="card-header">Report an Item</div>
+            <div class="card-desc">Fill out the details to report a lost or found item.</div>
+            <label>Title</label>
+            <input type="text" placeholder="E.g. Blue Hydro Flask or Found iPhone 13" />
+            <div class="grid-2">
+                <div>
+                    <label>Status</label>
+                    <div class="grid-2" style="gap:8px;">
+                        <button class="btn sm active" style="justify-content:center;width:100%;">I lost this</button>
+                        <button class="btn sm" style="justify-content:center;width:100%;">I found this</button>
+                    </div>
+                </div>
+                <div>
+                    <label>Category</label>
+                    <select>
+                        <option>Electronics</option>
+                        <option>Clothing</option>
+                        <option>Accessories</option>
+                        <option>Documents/IDs</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <label>Description</label>
+            <textarea placeholder="Provide detailed description (color, brand, unique marks...)"></textarea>
+            <label>Photo (Optional)</label>
+            <div class="upload-area">[Upload] Click to upload an image<br /><span style="font-size:11px;">PNG, JPG, JPEG
+                    up to 5MB</span></div>
+            <div style="margin-top:16px;">
+                <label>Location</label>
+                <input type="text" placeholder="Where was this lost/found?" />
+                <div class="map-placeholder" style="margin-top:8px;">[Interactive Map Picker Placeholder]</div>
+            </div>
+            <button class="btn primary" style="width:100%;justify-content:center;margin-top:16px;">Submit
+                Report</button>
+        </div>
+    </div>
+
+    <!-- ==================== CLAIMS ==================== -->
+    <div class="page" id="page-claims-new">
+        <div class="card" style="max-width:600px;margin:0 auto;">
+            <div class="card-header">File a Claim</div>
+            <div class="card-desc">Provide proof that you own this item.</div>
+            <label>Proof of Ownership Description</label>
+            <textarea placeholder="Describe distinguishing features or serial numbers..."></textarea>
+            <label>Upload Proof Image (e.g., ID)</label>
+            <div class="upload-area">[Upload] Click to upload proof<br /><span style="font-size:11px;">PNG, JPG up to
+                    5MB</span></div>
+            <div style="margin-top:16px;padding:16px;border:2px solid #6366f1;border-radius:8px;background:#eef2ff;">
+                <strong style="font-size:15px;color:#4338ca;">💳 Optional: Pay Courier/Return Fee</strong>
+                <p style="font-size:13px;color:#4f46e5;margin:6px 0;">Pay a small fee securely via PayMongo (Sandbox) to
+                    have the item
+                    shipped directly to your address.</p>
+                <button class="btn primary sm"
+                    style="background:#6366f1;border-color:#4f46e5;color:white;margin-top:8px;">[PayMongo UI] Checkout
+                    with Card</button>
+            </div>
+            <button class="btn primary" style="width:100%;justify-content:center;margin-top:16px;">Submit Claim</button>
+        </div>
+    </div>
+
+    <!-- ==================== GLOBAL CHAT ==================== -->
+    <div class="page" id="page-chat-global">
+        <div class="page-title">Global Community Chat</div>
+        <div class="page-subtitle">Chat with other campus members in real-time.</div>
+        <div class="chat-container">
+            <div class="chat-header">Global Chat Room</div>
+            <div class="chat-messages">
+                <div class="chat-msg">
+                    <div class="avatar-sm">A</div>
+                    <div class="bubble">
+                        <div class="name">alice_99</div>
+                        <div class="text">Has anyone seen a blue water bottle near the library?</div>
+                    </div>
+                </div>
+                <div class="chat-msg">
+                    <div class="avatar-sm">B</div>
+                    <div class="bubble">
+                        <div class="name">bob_smith</div>
+                        <div class="text">I think I saw one in the lost and found bin at the front desk.</div>
+                    </div>
+                </div>
+                <div class="chat-msg">
+                    <div class="avatar-sm">J</div>
+                    <div class="bubble">
+                        <div class="name">john_doe</div>
+                        <div class="text">Check the catalog, someone posted a found water bottle yesterday!</div>
+                    </div>
+                </div>
+                <div class="chat-msg">
+                    <div class="avatar-sm">M</div>
+                    <div class="bubble">
+                        <div class="name">maria_g</div>
+                        <div class="text">Yeah I posted it. It's the blue Hydro Flask.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Type your message..." style="margin-bottom:0;" />
+                <button class="btn primary sm">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PRIVATE CHAT ==================== -->
+    <div class="page" id="page-chat-private">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <div class="avatar">M</div>
+            <div><strong style="font-size:16px;">maria_g</strong><br /><span style="font-size:12px;color:#888;">Re: Blue
+                    Hydro Flask</span></div>
+        </div>
+        <div class="chat-container">
+            <div class="chat-messages">
+                <div class="chat-msg">
+                    <div class="avatar-sm">J</div>
+                    <div class="bubble">
+                        <div class="name">john_doe (You)</div>
+                        <div class="text">Hi, I think the blue Hydro Flask you found is mine!</div>
+                    </div>
+                </div>
+                <div class="chat-msg">
+                    <div class="avatar-sm">M</div>
+                    <div class="bubble">
+                        <div class="name">maria_g</div>
+                        <div class="text">Hey! Can you describe it more? Any stickers?</div>
+                    </div>
+                </div>
+                <div class="chat-msg">
+                    <div class="avatar-sm">J</div>
+                    <div class="bubble">
+                        <div class="name">john_doe (You)</div>
+                        <div class="text">Yes, it has a CIT-U sticker and a cat sticker on the bottom.</div>
+                    </div>
+                </div>
+                <div class="chat-msg">
+                    <div class="avatar-sm">M</div>
+                    <div class="bubble">
+                        <div class="name">maria_g</div>
+                        <div class="text">That's the one! You can file a claim and we'll arrange pickup.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Type your message..." style="margin-bottom:0;" />
+                <button class="btn primary sm">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MESSAGES ==================== -->
+    <div class="page" id="page-messages">
+        <div class="page-title">Messages</div>
+        <div class="page-subtitle">Your private conversations about items.</div>
+        <div class="msg-item" onclick="showPage('chat-private')">
+            <div class="msg-avatar">M</div>
+            <div class="msg-info">
+                <div class="name">maria_g <span class="badge" style="font-size:9px;">Blue Hydro Flask</span></div>
+                <div class="preview">That's the one! You can file a claim...</div>
+            </div><span style="font-size:11px;color:#aaa;">2m ago</span>
+        </div>
+        <div class="msg-item">
+            <div class="msg-avatar">B</div>
+            <div class="msg-info">
+                <div class="name">bob_smith <span class="badge" style="font-size:9px;">Found iPhone 13</span></div>
+                <div class="preview">Is the case black silicone?</div>
+            </div><span style="font-size:11px;color:#aaa;">1h ago</span>
+        </div>
+        <div class="msg-item">
+            <div class="msg-avatar">A</div>
+            <div class="msg-info">
+                <div class="name">alice_99 <span class="badge" style="font-size:9px;">Student ID Card</span></div>
+                <div class="preview">Thanks, I'll pick it up tomorrow</div>
+            </div><span style="font-size:11px;color:#aaa;">3h ago</span>
+        </div>
+    </div>
+
+    <!-- ==================== MY ITEMS ==================== -->
+    <div class="page" id="page-my-items">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div>
+                <div class="page-title">My Items Dashboard</div>
+                <div class="page-subtitle" style="margin-bottom:0;">Manage, update status, or delete items you have
+                    reported.</div>
+            </div>
+            <button class="btn primary" onclick="showPage('report')">Report New Item</button>
+        </div>
+        <div class="my-item-row">
+            <div class="img-side">[Image]</div>
+            <div class="content-side">
+                <div>
+                    <h3 style="font-size:17px;font-weight:700;">Blue Hydro Flask</h3>
+                    <div
+                        style="font-size:11px;color:#888;text-transform:uppercase;font-weight:600;letter-spacing:0.5px;">
+                        VALUABLES</div>
+                    <p style="font-size:12px;color:#666;margin:6px 0;">Lost near the library entrance, blue color with
+                        stickers.</p>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:10px;">
+                    <span style="font-size:11px;color:#aaa;font-weight:600;text-transform:uppercase;">Posted
+                        2/25/2026</span>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                        <div class="status-toggle"><button class="toggle-btn active">LOST</button><button
+                                class="toggle-btn">FOUND</button><button class="toggle-btn">RESOLVED</button></div>
+                        <button class="btn sm danger">[X]</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="my-item-row">
+            <div class="img-side">[Image]</div>
+            <div class="content-side">
+                <div>
+                    <h3 style="font-size:17px;font-weight:700;">Found iPhone 13</h3>
+                    <div
+                        style="font-size:11px;color:#888;text-transform:uppercase;font-weight:600;letter-spacing:0.5px;">
+                        ELECTRONICS</div>
+                    <p style="font-size:12px;color:#666;margin:6px 0;">Found in Room 301, has a black silicone case.</p>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:10px;">
+                    <span style="font-size:11px;color:#aaa;font-weight:600;text-transform:uppercase;">Posted
+                        2/20/2026</span>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                        <div class="status-toggle"><button class="toggle-btn">LOST</button><button
+                                class="toggle-btn active">FOUND</button><button class="toggle-btn">RESOLVED</button>
+                        </div>
+                        <button class="btn sm danger">🗑️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="my-item-row">
+            <div class="img-side">[Image]</div>
+            <div class="content-side">
+                <div>
+                    <h3 style="font-size:17px;font-weight:700;">Red Jacket</h3>
+                    <div
+                        style="font-size:11px;color:#888;text-transform:uppercase;font-weight:600;letter-spacing:0.5px;">
+                        CLOTHING</div>
+                    <p style="font-size:12px;color:#666;margin:6px 0;">North Face red jacket, size M, was in the
+                        auditorium.</p>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:10px;">
+                    <span style="font-size:11px;color:#aaa;font-weight:600;text-transform:uppercase;">Posted
+                        2/10/2026</span>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                        <div class="status-toggle"><button class="toggle-btn">LOST</button><button
+                                class="toggle-btn">FOUND</button><button class="toggle-btn active">RESOLVED</button>
+                        </div>
+                        <button class="btn sm danger">🗑️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN ==================== -->
+    <div class="page" id="page-admin">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+            <div
+                style="width:48px;height:48px;border-radius:10px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#999;">
+                [Admin]</div>
+            <div>
+                <div class="page-title" style="margin-bottom:0;">Admin Dashboard</div>
+                <div class="page-subtitle" style="margin-bottom:0;">Manage users, warnings, bans, and moderate posts.
+                </div>
+            </div>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showAdminTab('users')">Manage Users</button>
+            <button class="tab-btn" onclick="showAdminTab('posts')">Manage Posts</button>
+        </div>
+        <div id="admin-users">
+            <div class="card">
+                <div class="card-header">User Directory</div>
+                <div class="card-desc">View all registered users and manage their access.</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Warnings</th>
+                            <th style="text-align:right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>john_doe</strong><br /><span style="font-size:11px;color:#888;"><a
+                                        href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                                        data-cfemail="bdd7d2d5d3fdd8d0dcd4d193ded2d0">[email&#160;protected]</a></span>
+                            </td>
+                            <td><span class="badge">USER</span></td>
+                            <td><span class="badge">Active</span></td>
+                            <td>0 strikes</td>
+                            <td style="text-align:right;"><button class="btn sm">Warn</button> <button
+                                    class="btn sm danger">Ban</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>alice_99</strong><br /><span style="font-size:11px;color:#888;"><a
+                                        href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                                        data-cfemail="096865606a6c496c64686065276a6664">[email&#160;protected]</a></span>
+                            </td>
+                            <td><span class="badge">USER</span></td>
+                            <td><span class="badge">Active</span></td>
+                            <td><strong style="color:#888;">1</strong> strikes</td>
+                            <td style="text-align:right;"><button class="btn sm">Warn</button> <button
+                                    class="btn sm danger">Ban</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>bob_smith</strong><br /><span style="font-size:11px;color:#888;"><a
+                                        href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                                        data-cfemail="2b4944496b4e464a424705484446">[email&#160;protected]</a></span>
+                            </td>
+                            <td><span class="badge">USER</span></td>
+                            <td><span class="badge dark">Banned</span></td>
+                            <td><strong>3</strong> strikes</td>
+                            <td style="text-align:right;"><button class="btn sm" disabled>Warn</button> <button
+                                    class="btn sm">Unban</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>admin_user</strong><br /><span style="font-size:11px;color:#888;"><a
+                                        href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                                        data-cfemail="a9c8cdc4c0c7e9ccc4c8c0c587cac6c4">[email&#160;protected]</a></span>
+                            </td>
+                            <td><span class="badge dark">ADMIN</span></td>
+                            <td><span class="badge">Active</span></td>
+                            <td>0 strikes</td>
+                            <td style="text-align:right;"><button class="btn sm" disabled>Warn</button> <button
+                                    class="btn sm" disabled>Ban</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div id="admin-posts" style="display:none;">
+            <div class="card">
+                <div class="card-header">Content Moderation</div>
+                <div class="card-desc">Delete inappropriate or spam posts permanently.</div>
+                <div class="grid-3">
+                    <div class="item-card">
+                        <div class="img-placeholder">[Image]</div>
+                        <div class="item-body">
+                            <div style="display:flex;justify-content:space-between;">
+                                <h3>Blue Hydro Flask</h3><span class="badge">LOST</span>
+                            </div>
+                            <div class="cat">Valuables</div>
+                            <div class="desc">By: john_doe</div>
+                        </div>
+                        <div class="item-footer"><button class="btn sm" style="flex:1;">View</button><button
+                                class="btn sm danger" style="flex:1.5;">[X] Delete</button></div>
+                    </div>
+                    <div class="item-card">
+                        <div class="img-placeholder">[Image]</div>
+                        <div class="item-body">
+                            <div style="display:flex;justify-content:space-between;">
+                                <h3>Found iPhone 13</h3><span class="badge">FOUND</span>
+                            </div>
+                            <div class="cat">Electronics</div>
+                            <div class="desc">By: john_doe</div>
+                        </div>
+                        <div class="item-footer"><button class="btn sm" style="flex:1;">View</button><button
+                                class="btn sm danger" style="flex:1.5;">🗑️ Delete</button></div>
+                    </div>
+                    <div class="item-card">
+                        <div class="img-placeholder">[Image]</div>
+                        <div class="item-body">
+                            <div style="display:flex;justify-content:space-between;">
+                                <h3>Student ID Card</h3><span class="badge">FOUND</span>
+                            </div>
+                            <div class="cat">Documents</div>
+                            <div class="desc">By: maria_g</div>
+                        </div>
+                        <div class="item-footer"><button class="btn sm" style="flex:1;">View</button><button
+                                class="btn sm danger" style="flex:1.5;">🗑️ Delete</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav .links a').forEach(a => a.classList.remove('active'));
+
+            const pageEl = document.getElementById('page-' + pageId);
+            if (pageEl) pageEl.classList.add('active');
+
+            const navEl = document.getElementById('nav-' + pageId);
+            if (navEl) navEl.classList.add('active');
+
+            // Also highlight mobile menu active link
+            document.querySelectorAll('.mobile-menu a').forEach(a => a.classList.remove('active'));
+            const mobNavEl = document.getElementById('mob-nav-' + pageId);
+            if (mobNavEl) mobNavEl.classList.add('active');
+        }
+
+        function showAdminTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (tab === 'users') {
+                document.getElementById('admin-users').style.display = 'block';
+                document.getElementById('admin-posts').style.display = 'none';
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            } else {
+                document.getElementById('admin-users').style.display = 'none';
+                document.getElementById('admin-posts').style.display = 'block';
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            }
+        }
+
+        // ---- Hamburger menu logic ----
+        function toggleMobileMenu() {
+            const btn = document.getElementById('hamburger-btn');
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-overlay');
+            const isOpen = menu.classList.contains('open');
+            if (isOpen) {
+                closeMobileMenu();
+            } else {
+                btn.classList.add('open');
+                menu.classList.add('open');
+                overlay.classList.add('open');
+            }
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('hamburger-btn').classList.remove('open');
+            document.getElementById('mobile-menu').classList.remove('open');
+            document.getElementById('mobile-overlay').classList.remove('open');
+        }
+    </script>
+
+</body>
+
+</html>
